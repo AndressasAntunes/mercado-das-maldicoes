@@ -1,0 +1,31 @@
+{% extends "loja/base.html" %}
+{% load static %}
+
+{% block titulo %}Pedido confirmado · Mercado das Maldições{% endblock %}
+
+{% block conteudo %}
+<section class="confirmacao" id="confirmacao" data-pedido-id="{{ pedido_id }}" hidden>
+  <div class="confirmacao__selo" aria-hidden="true">祓</div>
+  <h1>Pedido <span id="numero-pedido"></span> confirmado!</h1>
+  <p id="mensagem-pagamento"></p>
+
+  <div class="confirmacao__caixa">
+    <h2>Itens</h2>
+    <ul class="confirmacao__itens" id="itens-pedido"></ul>
+    <dl class="confirmacao__totais" id="totais-pedido"></dl>
+  </div>
+
+  <div class="confirmacao__caixa">
+    <h2>Entrega</h2>
+    <p id="entrega-pedido"></p>
+  </div>
+
+  <a href="{% url 'catalogo' %}" class="botao botao--principal">Continuar comprando</a>
+</section>
+
+<p class="estado" id="carregando">Carregando pedido...</p>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'loja/js/pedido.js' %}"></script>
+{% endblock %}

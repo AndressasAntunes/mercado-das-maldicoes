@@ -1,0 +1,145 @@
+{% extends "loja/base.html" %}
+{% load static %}
+
+{% block titulo %}Carrinho · Mercado das Maldições{% endblock %}
+
+{% block conteudo %}
+<h1 class="titulo-pagina">Seu carrinho</h1>
+
+<div class="carrinho-vazio" id="carrinho-vazio" hidden>
+  <p class="carrinho-vazio__selo" aria-hidden="true">空</p>
+  <p>Seu carrinho está vazio. Nenhuma maldição por aqui... ainda.</p>
+  <a href="{% url 'catalogo' %}" class="botao botao--principal">Ver ferramentas</a>
+</div>
+
+<div class="carrinho" id="carrinho" hidden>
+  <section class="carrinho__itens">
+    <ul class="lista-itens" id="lista-itens"></ul>
+    <button type="button" class="link-perigo" id="esvaziar">Esvaziar carrinho</button>
+  </section>
+
+  <aside class="resumo">
+    <h2>Resumo</h2>
+    <dl>
+      <div><dt>Subtotal</dt><dd id="resumo-subtotal">—</dd></div>
+      <div><dt>Frete (fixo)</dt><dd id="resumo-frete">—</dd></div>
+      <div class="resumo__desconto" id="linha-desconto" hidden><dt>Desconto Pix (5%)</dt><dd id="resumo-desconto">—</dd></div>
+      <div class="resumo__total"><dt>Total</dt><dd id="resumo-total">—</dd></div>
+    </dl>
+    <p class="resumo__parcelas" id="resumo-parcelas" hidden></p>
+    <a href="#finalizacao" class="botao botao--principal botao--largo" id="ir-finalizar">Finalizar pedido</a>
+  </aside>
+
+  <!-- Finalização como seção da página de carrinho (o enunciado permite) -->
+  <section class="finalizacao" id="finalizacao">
+    <h2>Finalização</h2>
+    <form id="form-pedido" novalidate>
+      <fieldset>
+        <legend><span>1</span> Seus dados</legend>
+        <div class="campos">
+          <div class="campo campo--largo">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="cpf">CPF</label>
+            <input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" data-mascara="cpf" required>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" inputmode="tel" placeholder="(49) 99999-9999" data-mascara="telefone" autocomplete="tel" required>
+          </div>
+          <div class="campo campo--largo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span> Entrega</legend>
+        <div class="campos">
+          <div class="campo">
+            <label for="cep">CEP</label>
+            <input id="cep" name="cep" inputmode="numeric" placeholder="00000-000" data-mascara="cep" autocomplete="postal-code" required>
+          </div>
+          <div class="campo campo--largo">
+            <label for="rua">Rua</label>
+            <input id="rua" name="rua" autocomplete="address-line1" required>
+          </div>
+          <div class="campo">
+            <label for="numero">Número</label>
+            <input id="numero" name="numero" required>
+          </div>
+          <div class="campo">
+            <label for="complemento">Complemento <small>(opcional)</small></label>
+            <input id="complemento" name="complemento">
+          </div>
+          <div class="campo">
+            <label for="bairro">Bairro</label>
+            <input id="bairro" name="bairro" required>
+          </div>
+          <div class="campo">
+            <label for="cidade">Cidade</label>
+            <input id="cidade" name="cidade" autocomplete="address-level2" required>
+          </div>
+          <div class="campo">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado" required>
+              <option value="">Selecione</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option>
+              <option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option>
+              <option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option>
+              <option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option>
+              <option>SE</option><option>TO</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span> Pagamento</legend>
+        <div class="opcoes-pagamento">
+          <label class="opcao"><input type="radio" name="forma_pagamento" value="pix" checked> <span>Pix <small>5% off</small></span></label>
+          <label class="opcao"><input type="radio" name="forma_pagamento" value="boleto"> <span>Boleto</span></label>
+          <label class="opcao"><input type="radio" name="forma_pagamento" value="cartao"> <span>Cartão</span></label>
+        </div>
+        <p class="erro-campo" data-erro="forma_pagamento"></p>
+
+        <div class="campos" id="campos-cartao" hidden>
+          <div class="campo campo--largo">
+            <label for="cartao_numero">Número do cartão</label>
+            <input id="cartao_numero" name="cartao_numero" inputmode="numeric" placeholder="0000 0000 0000 0000" data-mascara="cartao" autocomplete="cc-number">
+          </div>
+          <div class="campo campo--largo">
+            <label for="cartao_titular">Nome impresso no cartão</label>
+            <input id="cartao_titular" name="cartao_titular" autocomplete="cc-name">
+          </div>
+          <div class="campo">
+            <label for="cartao_validade">Validade</label>
+            <input id="cartao_validade" name="cartao_validade" inputmode="numeric" placeholder="MM/AA" data-mascara="validade" autocomplete="cc-exp">
+          </div>
+          <div class="campo">
+            <label for="cartao_cvv">CVV</label>
+            <input id="cartao_cvv" name="cartao_cvv" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc">
+          </div>
+          <div class="campo">
+            <label for="parcelas">Parcelas</label>
+            <select id="parcelas" name="parcelas"></select>
+          </div>
+        </div>
+        <p class="aviso-pagamento" id="aviso-pagamento"></p>
+      </fieldset>
+
+      <button type="submit" class="botao botao--principal botao--largo" id="botao-finalizar">Confirmar pedido</button>
+    </form>
+  </section>
+</div>
+
+<p class="estado" id="carregando">Carregando carrinho...</p>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'loja/js/carrinho.js' %}"></script>
+{% endblock %}

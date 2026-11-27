@@ -1,0 +1,48 @@
+{% extends "loja/base.html" %}
+{% load static %}
+
+{% block titulo %}Produto · Mercado das Maldições{% endblock %}
+
+{% block conteudo %}
+<a href="{% url 'catalogo' %}" class="voltar">← Voltar ao catálogo</a>
+
+<article class="detalhe" id="detalhe" data-produto-id="{{ produto_id }}" hidden>
+  <div class="galeria">
+    <div class="galeria__principal">
+      <img id="imagem-principal" src="" alt="">
+    </div>
+    <div class="galeria__miniaturas" id="miniaturas"></div>
+  </div>
+
+  <div class="detalhe__info">
+    <span class="selo-grau" id="grau"></span>
+    <h1 id="nome"></h1>
+    <p class="detalhe__preco" id="preco"></p>
+    <p class="detalhe__condicoes" id="condicoes"></p>
+
+    <form class="comprar" id="form-comprar">
+      <label for="quantidade">Quantidade</label>
+      <div class="comprar__linha">
+        <div class="seletor-qtd">
+          <button type="button" data-acao="menos" aria-label="Diminuir">−</button>
+          <input type="number" id="quantidade" value="1" min="1" max="10" inputmode="numeric">
+          <button type="button" data-acao="mais" aria-label="Aumentar">+</button>
+        </div>
+        <button type="submit" class="botao botao--principal" id="botao-adicionar">Adicionar ao carrinho</button>
+      </div>
+      <p class="comprar__no-carrinho" id="no-carrinho" hidden></p>
+    </form>
+
+    <div class="detalhe__descricao">
+      <h2>Descrição</h2>
+      <div id="descricao"></div>
+    </div>
+  </div>
+</article>
+
+<p class="estado" id="carregando">Carregando...</p>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'loja/js/produto.js' %}"></script>
+{% endblock %}

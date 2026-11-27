@@ -1,0 +1,26 @@
+{% extends "loja/base.html" %}
+{% load static %}
+
+{% block conteudo %}
+<section class="destaque" id="destaque">
+  <div class="destaque__texto">
+    <p class="destaque__chamada">Expansão de Domínio: ofertas</p>
+    <h1>Ferramentas amaldiçoadas para todo grau de feiticeiro</h1>
+    <p>Do bastão de treino do primeiro ano às armas de Grau Especial. Pix com 5% de desconto e frete fixo para todo o Japão (e o Brasil).</p>
+  </div>
+  <div class="destaque__selo" aria-hidden="true">呪</div>
+</section>
+
+<section class="catalogo">
+  <div class="catalogo__cabecalho">
+    <h2 id="titulo-catalogo">Catálogo</h2>
+    <a href="{% url 'catalogo' %}" class="link-limpar" id="limpar-busca" hidden>Limpar busca ✕</a>
+  </div>
+  <p class="catalogo__info" id="info-catalogo">Carregando produtos...</p>
+  <div class="grade-produtos" id="grade-produtos"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'loja/js/catalogo.js' %}"></script>
+{% endblock %}

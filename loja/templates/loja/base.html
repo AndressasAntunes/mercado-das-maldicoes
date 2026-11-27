@@ -1,0 +1,51 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Mercado das Maldições{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%239b5cff'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white'>呪</text></svg>">
+  <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__conteudo">
+      <a href="{% url 'catalogo' %}" class="logo" aria-label="Página inicial">
+        <span class="logo__selo">呪</span>
+        <span class="logo__texto">Mercado das <strong>Maldições</strong></span>
+      </a>
+
+      <form class="busca" action="{% url 'catalogo' %}" method="get" role="search">
+        <input type="search" name="q" id="campo-busca" placeholder="Buscar ferramenta amaldiçoada..." aria-label="Buscar produtos" maxlength="100">
+        <button type="submit" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+
+      <a href="{% url 'carrinho' %}" class="botao-carrinho" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        <span class="botao-carrinho__texto">Carrinho</span>
+        <span class="contador" id="contador-carrinho" hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="principal">
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">
+    <p><span class="logo__selo logo__selo--pequeno">呪</span> Mercado das Maldições · Projeto acadêmico de Web II</p>
+    <p class="rodape__aviso">Loja fictícia inspirada em Jujutsu Kaisen. Nenhuma maldição real foi vendida.</p>
+  </footer>
+
+  <!-- mensagens de acompanhamento/erro aparecem aqui -->
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script src="{% static 'loja/js/comum.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
